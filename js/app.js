@@ -3,6 +3,8 @@ const CHAVE = "contazen-lancamentos";
 const saldo = document.getElementById("saldo");
 const formulario = document.getElementById("formulario");
 const campoValor = document.getElementById("valor");
+const lista = document.getElementById("lista");
+const vazio = document.getElementById("vazio");
 
 function carregar() {
   const texto = localStorage.getItem(CHAVE);
@@ -17,12 +19,57 @@ function formatar(reais) {
   return reais.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
-function mostrar() {
+function mostrarSaldo(lancamentos) {
   let totalEmCentavos = 0;
-  for (const item of carregar()) {
+  for (const item of lancamentos) {
     totalEmCentavos += item.tipo === "ganho" ? item.centavos : -item.centavos;
   }
   saldo.textContent = formatar(totalEmCentavos / 100);
+}
+
+function mostrarLista(lancamentos) {
+  lista.innerHTML = "";
+  vazio.hidden = lancamentos.length > 0;
+  for (const item of lancamentos.slice().reverse()) {
+    const ehGanho = item.tipo === "ganho";
+    const dia = new Date(item.data).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+
+    const linha = document.createElement("li");
+
+    const nome = document.createElement("span");
+    nome.textContent = (ehGanho ? "Ganho" : "Gasto") + " em " + dia;
+
+    const valor = document.createElement("strong");
+    valor.className = ehGanho ? "ganho-texto" : "gasto-texto";
+    valor.textContent = (ehGanho ? "+ " : "− ") + formatar(item.centavos / 100);
+
+    const excluir = document.createElement("button");
+    excluir.type = "button";
+    excluir.className = "excluir";
+    excluir.textContent = "Excluir";
+    excluir.addEventListener("click", function () {
+      excluirLancamento(item.data);
+    });
+
+    linha.append(nome, valor, excluir);
+    lista.append(linha);
+  }
+}
+
+function atualizar() {
+  const lancamentos = carregar();
+  mostrarSaldo(lancamentos);
+  mostrarLista(lancamentos);
+}
+
+function excluirLancamento(identificador) {
+  if (!confirm("Excluir este lançamento?")) {
+    return;
+  }
+  salvar(carregar().filter(function (item) {
+    return item.data !== identificador;
+  }));
+  atualizar();
 }
 
 formulario.addEventListener("submit", function (evento) {
@@ -39,7 +86,7 @@ formulario.addEventListener("submit", function (evento) {
   });
   salvar(lancamentos);
   campoValor.value = "";
-  mostrar();
+  atualizar();
 });
 
-mostrar();
+atualizar();
