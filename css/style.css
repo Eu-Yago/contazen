@@ -37,6 +37,27 @@ h1 {
   line-height: 1.2;
 }
 
+label {
+  display: block;
+  color: #44566A;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px;
+  margin-bottom: 14px;
+  padding: 0 16px;
+  border: 2px solid #B9C5D3;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #14202B;
+  font-size: 32px;
+  font-weight: 700;
+}
+
 .botoes {
   display: flex;
   gap: 10px;
