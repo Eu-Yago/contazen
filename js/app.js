@@ -3,6 +3,7 @@ const CHAVE = "contazen-lancamentos";
 const saldo = document.getElementById("saldo");
 const formulario = document.getElementById("formulario");
 const campoValor = document.getElementById("valor");
+const campoCategoria = document.getElementById("categoria");
 const lista = document.getElementById("lista");
 const vazio = document.getElementById("vazio");
 
@@ -37,7 +38,7 @@ function mostrarLista(lancamentos) {
     const linha = document.createElement("li");
 
     const nome = document.createElement("span");
-    nome.textContent = (ehGanho ? "Ganho" : "Gasto") + " em " + dia;
+    nome.textContent = (item.categoria || (ehGanho ? "Ganho" : "Gasto")) + " em " + dia;
 
     const valor = document.createElement("strong");
     valor.className = ehGanho ? "ganho-texto" : "gasto-texto";
@@ -78,9 +79,11 @@ formulario.addEventListener("submit", function (evento) {
   if (!(centavos > 0)) {
     return;
   }
+  const tipo = evento.submitter.dataset.tipo;
   const lancamentos = carregar();
   lancamentos.push({
-    tipo: evento.submitter.dataset.tipo,
+    tipo: tipo,
+    categoria: tipo === "gasto" ? campoCategoria.value : "Ganho",
     centavos: centavos,
     data: new Date().toISOString()
   });
