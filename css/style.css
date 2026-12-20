@@ -42,6 +42,10 @@ h2 {
   line-height: 1.2;
 }
 
+.negativo {
+  color: #A94A00;
+}
+
 label {
   display: block;
   color: #44566A;
