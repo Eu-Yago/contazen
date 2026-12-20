@@ -1,5 +1,6 @@
 const CHAVE = "contazen-lancamentos";
 
+const rotuloSaldo = document.getElementById("rotulo-saldo");
 const saldo = document.getElementById("saldo");
 const formulario = document.getElementById("formulario");
 const campoValor = document.getElementById("valor");
@@ -25,7 +26,10 @@ function mostrarSaldo(lancamentos) {
   for (const item of lancamentos) {
     totalEmCentavos += item.tipo === "ganho" ? item.centavos : -item.centavos;
   }
-  saldo.textContent = formatar(totalEmCentavos / 100);
+  const faltou = totalEmCentavos < 0;
+  rotuloSaldo.textContent = faltou ? "Quanto falta" : "Quanto sobra";
+  saldo.classList.toggle("negativo", faltou);
+  saldo.textContent = formatar(Math.abs(totalEmCentavos) / 100);
 }
 
 function mostrarLista(lancamentos) {
